@@ -11,39 +11,25 @@ export interface FinancialData {
 
 export const fetchFinancialData = async (ticker: string): Promise<FinancialData | null> => {
     try {
-        // Only for Korean stocks (digits + .KS or .KQ)
-        // Basic check: if it contains .KS or .KQ
+        // Only for Korean stocks
         if (!ticker.endsWith('.KS') && !ticker.endsWith('.KQ')) {
+            console.log(`[FinancialService] Skipping non-Korean stock: ${ticker}`);
             return null;
         }
 
+        console.log(`[FinancialService] Fetching FnGuide data for: ${ticker}`);
+
         const response = await axios.get(`/api/fnguide-proxy?symbol=${ticker}`);
 
-        // Basic validation to ensure we didn't true html (Vite fallback)
+        // Basic validation to ensure we didn't get html (Vite fallback)
         if (typeof response.data === 'string' && response.data.trim().startsWith('<')) {
             throw new Error("Invalid response (HTML)");
         }
 
+        console.log(`[FinancialService] ✅ Received data:`, response.data);
         return response.data;
     } catch (error) {
-        console.warn("FnGuide proxy failed, falling back to mock data:", error);
-
-        // Mock Data Fallback for Demo/Local Dev
-        if (ticker.startsWith("005930")) { // Samsung
-            return {
-                revenue_estimate: "3,278,271",
-                profit_trend: "유지",
-                analysis: "최근 3년 영업이익이 보합 추세에 있습니다."
-            };
-        }
-        if (ticker.startsWith("228670")) { // Ray
-            return {
-                revenue_estimate: "1,500",
-                profit_trend: "증가",
-                analysis: "최근 3년 영업이익이 증가 추세에 있습니다."
-            };
-        }
-
+        console.error(`[FinancialService] ❌ Failed to fetch FnGuide data for ${ticker}:`, error);
         return null;
     }
 };

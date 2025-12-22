@@ -5,7 +5,11 @@ export default async (req: Request, context: Context) => {
     const url = new URL(req.url);
     const symbol = url.searchParams.get("symbol");
 
+    console.log(`[FnGuide-Proxy] ========== REQUEST START ==========`);
+    console.log(`[FnGuide-Proxy] Received symbol: "${symbol}"`);
+
     if (!symbol) {
+        console.error(`[FnGuide-Proxy] ERROR: No symbol provided`);
         return new Response(JSON.stringify({ error: "Symbol required" }), {
             status: 400,
             headers: { "Content-Type": "application/json" },
@@ -16,6 +20,11 @@ export default async (req: Request, context: Context) => {
     // FnGuide uses 'A' prefix for both KOSPI and KOSDAQ
     const code = "A" + symbol.split('.')[0];
     const fnguideUrl = `https://comp.fnguide.com/SVO2/ASP/SVD_Finance.asp?pGB=1&gicode=${code}`;
+
+    console.log(`[FnGuide-Proxy] Original ticker: ${symbol}`);
+    console.log(`[FnGuide-Proxy] Extracted 6-digit code: ${symbol.split('.')[0]}`);
+    console.log(`[FnGuide-Proxy] FnGuide code with prefix: ${code}`);
+    console.log(`[FnGuide-Proxy] Fetching from: ${fnguideUrl}`);
 
     try {
         const response = await fetch(fnguideUrl);
@@ -96,10 +105,15 @@ export default async (req: Request, context: Context) => {
             raw_profit: profitData
         };
 
+        console.log(`[FnGuide-Proxy] ✅ SUCCESS for ${symbol}:`);
+        console.log(`[FnGuide-Proxy] Revenue estimate: ${estimateRevenue}`);
+        console.log(`[FnGuide-Proxy] Profit trend: ${trend}`);
+        console.log(`[FnGuide-Proxy] Analysis: ${analysis}`);
+
         return new Response(JSON.stringify(result), {
             headers: {
                 "Content-Type": "application/json",
-                // "Access-Control-Allow-Origin": "*", // Netlify handles this usually, but good to have
+                "Access-Control-Allow-Origin": "*",
             },
         });
 
