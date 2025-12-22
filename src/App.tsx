@@ -4,6 +4,7 @@ import SearchBar from './components/SearchBar';
 import StockChart from './components/StockChart';
 import NewsWidget from './components/NewsWidget';
 import RecommendationWidget from './components/RecommendationWidget';
+import YouTubeWidget from './components/YouTubeWidget';
 import { fetchStockData, type StockDataPoint } from './api/stockService';
 import FinancialSummary from './components/FinancialSummary';
 import { fetchFinancialData, type FinancialData } from './api/financialService';
@@ -101,6 +102,11 @@ function App() {
                 <NewsWidget ticker={ticker} />
               </div>
 
+            </section>
+
+            {/* YouTube Videos Section */}
+            <section className="mt-6">
+              <YouTubeWidget ticker={ticker} />
             </section>
           </div>
         </div>
