@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getTickerDisplayName } from '../utils/tickerUtils';
 
 export interface StockDataPoint {
     date: string;
@@ -77,16 +78,38 @@ export interface NewsItem {
 
 export const fetchStockNews = async (ticker: string): Promise<NewsItem[]> => {
     try {
+        // Detect if this is a Korean stock
+        const isKoreanStock = ticker.endsWith('.KS') || ticker.endsWith('.KQ');
+
+        // Get Korean name for better search results
+        const stockName = isKoreanStock ? getTickerDisplayName(ticker) : ticker;
+
+        console.log('=== NEWS FETCH DEBUG ===');
+        console.log(`Ticker: ${ticker}`);
+        console.log(`Is Korean: ${isKoreanStock}`);
+        console.log(`Stock Name: ${stockName}`);
+
         const response = await axios.get('/api/news-proxy', {
-            params: { symbol: ticker }
+            params: {
+                symbol: stockName,
+                isKorean: isKoreanStock ? 'true' : 'false',
+                originalTicker: ticker
+            }
         });
 
-        if (response.data && response.data.news) {
-            return response.data.news;
+        console.log(`Response status: ${response.status}`);
+
+        if (response.data && response.data.news && response.data.news.length > 0) {
+            const news = response.data.news;
+            console.log(`✅ SUCCESS: Received ${news.length} real news items`);
+            return news;
         }
+
+        console.warn('⚠️ No news found in API response');
         return [];
+
     } catch (error) {
-        console.error("Failed to fetch news:", error);
+        console.error("❌ Failed to fetch news:", error);
         return [];
     }
 };

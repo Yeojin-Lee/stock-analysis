@@ -5,6 +5,9 @@ import StockChart from './components/StockChart';
 import NewsWidget from './components/NewsWidget';
 import RecommendationWidget from './components/RecommendationWidget';
 import { fetchStockData, type StockDataPoint } from './api/stockService';
+import FinancialSummary from './components/FinancialSummary';
+import { fetchFinancialData, type FinancialData } from './api/financialService';
+import { getTickerDisplayName } from './utils/tickerUtils';
 
 function App() {
   const [ticker, setTicker] = useState('005930.KS'); // Default: Samsung Electronics
@@ -12,13 +15,20 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | undefined>(undefined);
   const [dataSrc, setDataSrc] = useState<'api' | 'mock'>('mock');
+  const [financialData, setFinancialData] = useState<FinancialData | null>(null);
+  const [financialLoading, setFinancialLoading] = useState(false);
 
   useEffect(() => {
     const loadData = async () => {
       setLoading(true);
+      setFinancialLoading(true);
       setErrorMsg(undefined);
 
       const result = await fetchStockData(ticker);
+      const finance = await fetchFinancialData(ticker);
+
+      setFinancialData(finance);
+      setFinancialLoading(false);
 
       setStockData(result.data);
       setDataSrc(result.source);
@@ -54,7 +64,7 @@ function App() {
             <SearchBar onSearch={setTicker} />
           </div>
           <div className="flex items-center space-x-4">
-            <div className="text-sm text-gray-400">Currently viewing: <span className="text-blue-400 font-bold">{ticker}</span></div>
+            <div className="text-sm text-gray-400">Currently viewing: <span className="text-blue-400 font-bold">{getTickerDisplayName(ticker)}</span> <span className="text-gray-500 text-xs">({ticker})</span></div>
             <div className="w-8 h-8 rounded-full bg-gray-700"></div>
           </div>
         </header>
@@ -72,14 +82,19 @@ function App() {
 
             {/* Chart Section */}
             <section>
+              {/* Stock Name Title */}
+              <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                {getTickerDisplayName(ticker)}
+              </h2>
               <StockChart data={stockData} ticker={ticker} loading={loading} source={dataSrc} />
+              <FinancialSummary data={financialData} isLoading={financialLoading} />
             </section>
 
             {/* Placeholder for additional analysis widgets */}
             <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
               {/* Recommendation Widget */}
-              <RecommendationWidget data={stockData} ticker={ticker} />
+              <RecommendationWidget data={stockData} />
 
               {/* News Widget */}
               <div className="lg:col-span-2">

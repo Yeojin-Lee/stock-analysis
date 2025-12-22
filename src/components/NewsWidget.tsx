@@ -22,7 +22,7 @@ const NewsWidget: React.FC<NewsWidgetProps> = ({ ticker }) => {
     if (loading) {
         return (
             <div className="bg-gray-800 p-6 rounded-lg shadow-lg h-96 overflow-hidden">
-                <h3 className="text-lg font-semibold mb-4 text-gray-300">Latest News ({ticker})</h3>
+                <h3 className="text-lg font-semibold mb-4 text-gray-300">Latest News</h3>
                 <div className="space-y-4 animate-pulse">
                     {[1, 2, 3].map(i => (
                         <div key={i} className="flex gap-4">
@@ -41,8 +41,12 @@ const NewsWidget: React.FC<NewsWidgetProps> = ({ ticker }) => {
     if (news.length === 0) {
         return (
             <div className="bg-gray-800 p-6 rounded-lg shadow-lg h-96">
-                <h3 className="text-lg font-semibold mb-4 text-gray-300">Latest News ({ticker})</h3>
-                <div className="text-gray-500 text-center mt-20">No recent news found.</div>
+                <h3 className="text-lg font-semibold mb-4 text-gray-300">Latest News</h3>
+                <div className="text-gray-500 text-center mt-20">
+                    <div className="text-4xl mb-4">📰</div>
+                    <div>관련 뉴스를 찾을 수 없습니다.</div>
+                    <div className="text-sm mt-2">다른 종목을 검색해보세요.</div>
+                </div>
             </div>
         );
     }
@@ -50,7 +54,7 @@ const NewsWidget: React.FC<NewsWidgetProps> = ({ ticker }) => {
     return (
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg h-96 overflow-y-auto custom-scrollbar">
             <h3 className="text-lg font-semibold mb-4 text-gray-300 sticky top-0 bg-gray-800 pb-2 border-b border-gray-700">
-                Latest News ({ticker})
+                Latest News
             </h3>
             <div className="space-y-4">
                 {news.map((item) => (
@@ -70,8 +74,8 @@ const NewsWidget: React.FC<NewsWidgetProps> = ({ ticker }) => {
                                     onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                                 />
                             ) : (
-                                <div className="w-16 h-16 bg-gray-700 rounded flex items-center justify-center text-gray-500 text-xs">
-                                    No Img
+                                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded flex items-center justify-center text-white text-2xl">
+                                    📰
                                 </div>
                             )}
                             <div className="flex-1">

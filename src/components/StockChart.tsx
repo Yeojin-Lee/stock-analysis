@@ -1,6 +1,7 @@
 import React from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import type { StockDataPoint } from '../api/stockService';
+import { getTickerDisplayName } from '../utils/tickerUtils';
 
 interface StockChartProps {
     data: StockDataPoint[];
@@ -21,7 +22,7 @@ const StockChart: React.FC<StockChartProps> = ({ data, ticker, loading, source }
     return (
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
             <h3 className="text-xl font-semibold mb-4 text-white flex justify-between items-center">
-                <span>{ticker} 주가 추이 (30일)</span>
+                <span>{getTickerDisplayName(ticker)} 주가 추이 (30일)</span>
                 <span className={`text-xs px-2 py-1 rounded ${source === 'api' ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
                     {source === 'api' ? 'Real-Time Data' : 'Simulated Data'}
                 </span>

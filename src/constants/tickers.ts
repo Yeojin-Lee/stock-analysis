@@ -98,5 +98,8 @@ export const GLOBAL_TICKERS: StockTicker[] = [
     { name: "HPSP", code: "403870.KQ" },
     { name: "클래시스", code: "214150.KQ" },
     { name: "휴젤", code: "145020.KQ" },
-    { name: "동진쎄미켐", code: "005290.KQ" }
+    { name: "동진쎄미켐", code: "005290.KQ" },
+    { name: "쓰리빌리언", code: "301300.KQ" }, // User specific request
+    { name: "엔켐", code: "348370.KQ" },
+    { name: "파마리서치", code: "214450.KQ" }
 ];

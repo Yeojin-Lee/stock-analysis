@@ -4,10 +4,9 @@ import { analyzeStock } from '../utils/technicalAnalysis';
 
 interface RecommendationWidgetProps {
     data: StockDataPoint[];
-    ticker: string;
 }
 
-const RecommendationWidget: React.FC<RecommendationWidgetProps> = ({ data, ticker }) => {
+const RecommendationWidget: React.FC<RecommendationWidgetProps> = ({ data }) => {
     const analysis = useMemo(() => analyzeStock(data), [data]);
 
     if (!analysis) {
@@ -30,7 +29,7 @@ const RecommendationWidget: React.FC<RecommendationWidgetProps> = ({ data, ticke
 
     return (
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg h-96 flex flex-col">
-            <h3 className="text-lg font-semibold mb-2 text-gray-300">AI Analysis ({ticker})</h3>
+            <h3 className="text-lg font-semibold mb-2 text-gray-300">AI Analysis</h3>
 
             <div className="flex-1 flex flex-col items-center justify-center text-center space-y-6">
                 <div className={`text-3xl font-bold px-6 py-3 rounded-full border-2 ${colorMap[recommendation]}`}>
