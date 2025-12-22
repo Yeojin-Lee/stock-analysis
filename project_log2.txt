@@ -1,0 +1,33 @@
+[Full User Request Log]
+
+1. [Initial Project Setup]
+   "Stock Analysis App Setup"
+   (Create a stock analysis web application using Vite, React, TypeScript, and Tailwind CSS.)
+
+2. [API Integration & Pivot]
+   "Integrate Alpha Vantage API."
+   "Switch a keyless solution for Korean stocks (Yahoo Finance Proxy) to avoid API key issues."
+   "Implement real-time news and AI-driven recommendations."
+
+3. [Search Functionality Implementation]
+   "검색창에 '삼성'이라고만 입력해도 삼성전자, 삼성전기, 삼성화재 같은 관련 종목들이 드롭다운 리스트로 모두 뜨게 해줘. (부분 일치 검색, 로컬 종목 사전 구축, UI 구성, 코드 숨기기)"
+
+4. [Refining Search Logic]
+   "현재 'sk'라고 검색하면 아무것도 안 떠. 아래 내용을 반영해서 검색 기능을 수정해줘. (대소문자 구분 무시, SK 관련 종목 리스트 추가, 영문명/한글명 검색)"
+
+5. [Expanding to Global Stocks]
+   "검색창에서 한국 주식뿐만 아니라 미국 주식도 이름으로 검색 가능하게 업데이트해줘. (데이터베이스 확장: 나스닥/NYSE 주요 종목 추가, 검색 로직: 애플/Apple -> AAPL 매칭)"
+
+6. [GitHub Deployment]
+   "이 프로젝트를 내 GitHub 계정의 새로운 저장소(Repository)에 올려줘. .env 파일과 API 키는 제외하고 올려야 해."
+
+7. [Troubleshooting Deployment]
+   "진행해줘"
+   "터미널에서 'not a git repository' 에러가 발생해서 중단됐어. 네가 직접 아래 작업들을 순서대로 처리해줘. (프로젝트 폴더로 이동, Git 초기화 및 커밋, GitHub 연결, 코드 푸시)"
+
+8. [Project Inquiry]
+   "이 프로젝트에서 사용한 주식 데이터 API 서비스가 어디야? 내가 어떤 키를 넣어야 해?"
+
+9. [Documentation]
+   "지금까지 내가 요청한 프롬프트들을 순서대로 정리해서 project_log.txt 파일로 만들어줘."
+   "이 프로젝트에서 지금까지 내가 요청한 모든 프롬프트들을 순서대로 정리해서 project_log2.txt 파일로 만들어줘. 하나도 빠짐없이"

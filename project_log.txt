@@ -1,0 +1,40 @@
+[Project Log: Stock Analysis Dashboard]
+
+1. [Initial Setup & API Integration Strategy]
+   - Request: "Create a stock analysis app."
+   - Action: Setup Vite + React + TypeScript + Tailwind CSS.
+   - Request: "Use Alpha Vantage API." -> "Switch to Keyless solution due to API key issues."
+   - Action: Implemented custom Proxy using Yahoo Finance (Keyless architecture) via Netlify Functions.
+
+2. [Implementing Search Functionality]
+   - Request: "검색창에 '삼성'이라고만 입력해도 삼성전자 등 관련 종목이 뜨게 해줘." (Partial Match)
+   - Action: Created `Enhanced SearchBar` component.
+   - Action: Implemented basic filtering logic (includes check).
+
+3. [Building Local Ticker Dictionary]
+   - Request: "로컬 종목 사전 구축: constants.ts에 한국 주요 종목 리스트를 저장해 서버 호출 없이 즉각 반응하게."
+   - Action: Created `src/constants/tickers.ts` with `KOREAN_TICKERS` list.
+   - Action: Mapped Display Name ("삼성전자") to Internal Code ("005930.KS").
+
+4. [Refining Search Logic]
+   - Request: "대소문자 구분 무시 (sk -> SK) 및 SK 계열사 추가."
+   - Action: Added `toLowerCase()` logic for case-insensitive search.
+   - Action: Expanded dictionary to include SK affiliates (SK Hynix, SK Innovation, etc.).
+
+5. [Expanding to Global Market]
+   - Request: "한국 주식뿐만 아니라 미국 주식도 이름으로 검색 가능하게 (애플 -> AAPL)."
+   - Action: Renamed list to `GLOBAL_TICKERS`.
+   - Action: Added major US stocks (Apple, Tesla, NVDA, etc.) with bilingual names (e.g., "Apple (애플)").
+
+6. [Technical Architecture: Proxy & Functions]
+   - Request: "Use Yahoo Finance Proxy and Netlify Functions for keyless design."
+   - Action: Created `netlify/functions/stock-proxy.mts` and `news-proxy.mts`.
+   - Action: Configured `vite.config.ts` for local proxying and `netlify.toml` for production routing.
+
+7. [Deployment & Version Control]
+   - Request: "이 프로젝트를 GitHub에 올려줘. .env 제외."
+   - Action: Configured `.gitignore` to exclude sensitivity files.
+   - Action: Initialized local Git repository.
+   - Request: "터미널 에러 해결 및 직접 Push."
+   - Action: Executed `git remote add` and `git push` to `Yeojin-Lee/stock-analysis`.
+   - Outcome: Successful upload to GitHub, ready for Netlify deployment (configured via netlify.toml).

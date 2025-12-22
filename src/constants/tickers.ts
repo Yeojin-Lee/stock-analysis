@@ -76,5 +76,27 @@ export const GLOBAL_TICKERS: StockTicker[] = [
     { name: "SKC", code: "011790.KS" },
     { name: "SK네트웍스", code: "001740.KS" },
     { name: "SK케미칼", code: "285130.KS" },
-    { name: "에스케이오션플랜트", code: "100090.KS" }
+    { name: "에스케이오션플랜트", code: "100090.KS" },
+
+    // KOSDAQ Stocks
+    { name: "Ray (레이)", code: "228670.KQ" }, // Bilingual support
+    { name: "EcoPro BM (에코프로비엠)", code: "247540.KQ" },
+    { name: "EcoPro (에코프로)", code: "086520.KQ" },
+    { name: "Alteogen (알테오젠)", code: "196170.KQ" },
+    { name: "HLB", code: "028300.KQ" },
+    { name: "셀트리온제약", code: "068760.KQ" },
+    { name: "레인보우로보틱스", code: "277810.KQ" },
+    { name: "리노공업", code: "058470.KQ" },
+    { name: "JYP Ent.", code: "035900.KQ" },
+    { name: "펄어비스", code: "263750.KQ" },
+    { name: "에스엠", code: "041510.KQ" },
+    { name: "CJ ENM", code: "035760.KQ" },
+    { name: "스튜디오드래곤", code: "253450.KQ" },
+    { name: "위메이드", code: "112040.KQ" },
+    { name: "카카오게임즈", code: "293490.KQ" },
+    { name: "엘앤에프", code: "066970.KQ" },
+    { name: "HPSP", code: "403870.KQ" },
+    { name: "클래시스", code: "214150.KQ" },
+    { name: "휴젤", code: "145020.KQ" },
+    { name: "동진쎄미켐", code: "005290.KQ" }
 ];
