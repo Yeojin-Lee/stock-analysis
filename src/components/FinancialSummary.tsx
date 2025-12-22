@@ -8,8 +8,11 @@ interface FinancialSummaryProps {
 }
 
 const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ticker }) => {
+    console.log('[FinancialSummary] Render called with:', { ticker, isLoading, hasData: !!data, data });
+
     // Only show for Korean stocks
     if (!ticker || (!ticker.endsWith('.KS') && !ticker.endsWith('.KQ'))) {
+        console.log('[FinancialSummary] Not a Korean stock, returning null');
         return null;
     }
 
@@ -18,7 +21,11 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
     const fnguideUrl = `https://comp.fnguide.com/SVO2/asp/SVD_Main.asp?gicode=A${stockCode}`;
     const dartUrl = `https://dart.fss.or.kr/dsbo001/main.do?keyword=${stockCode}`;
 
+    console.log('[FinancialSummary] Stock code:', stockCode);
+    console.log('[FinancialSummary] FnGuide URL:', fnguideUrl);
+
     if (isLoading) {
+        console.log('[FinancialSummary] Showing loading state');
         return (
             <div className="bg-gray-800 p-6 rounded-lg shadow-lg mt-6">
                 <h3 className="text-lg font-semibold mb-4 text-gray-300">기업분석</h3>
@@ -27,9 +34,17 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
         );
     }
 
-    if (!data || data.error) {
+    if (!data) {
+        console.log('[FinancialSummary] No data, returning null');
         return null;
     }
+
+    if (data.error) {
+        console.log('[FinancialSummary] Data has error:', data.error);
+        return null;
+    }
+
+    console.log('[FinancialSummary] Rendering financial data successfully');
 
     return (
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg mt-6">
@@ -69,8 +84,8 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
                     <div className="text-sm text-gray-400 mb-1">최근 3년 영업이익</div>
                     <div className="text-lg font-semibold text-gray-200 mb-2">{data.analysis}</div>
                     <div className={`text-sm flex items-center gap-1 ${data.profit_trend === '증가' ? 'text-green-400' :
-                            data.profit_trend === '감소' ? 'text-red-400' :
-                                'text-gray-400'
+                        data.profit_trend === '감소' ? 'text-red-400' :
+                            'text-gray-400'
                         }`}>
                         {data.profit_trend === '증가' && '📈'}
                         {data.profit_trend === '감소' && '📉'}
