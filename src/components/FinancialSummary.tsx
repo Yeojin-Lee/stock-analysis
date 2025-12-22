@@ -4,67 +4,81 @@ import type { FinancialData } from '../api/financialService';
 interface FinancialSummaryProps {
     data: FinancialData | null;
     isLoading: boolean;
+    ticker?: string;
 }
 
-const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading }) => {
+const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ticker }) => {
+    // Only show for Korean stocks
+    if (!ticker || (!ticker.endsWith('.KS') && !ticker.endsWith('.KQ'))) {
+        return null;
+    }
+
+    // Extract 6-digit stock code from ticker (remove .KS or .KQ)
+    const stockCode = ticker.replace(/\.(KS|KQ)$/, '');
+    const fnguideUrl = `https://comp.fnguide.com/SVO2/asp/SVD_Main.asp?gicode=A${stockCode}`;
+    const dartUrl = `https://dart.fss.or.kr/dsbo001/main.do?keyword=${stockCode}`;
+
     if (isLoading) {
         return (
-            <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 mt-6 animate-pulse">
-                <div className="h-6 bg-gray-700 rounded w-1/3 mb-4"></div>
-                <div className="h-4 bg-gray-700 rounded w-2/3"></div>
+            <div className="bg-gray-800 p-6 rounded-lg shadow-lg mt-6">
+                <h3 className="text-lg font-semibold mb-4 text-gray-300">기업분석</h3>
+                <div className="text-gray-500">데이터를 불러오는 중...</div>
             </div>
         );
     }
 
     if (!data || data.error) {
-        return null; // Don't show if no data or not Korean stock
+        return null;
     }
 
-    const { revenue_estimate, analysis, profit_trend } = data;
-
-    // Determine color based on trend
-    let trendColor = "text-gray-300";
-    if (profit_trend === "증가") trendColor = "text-red-400"; // Red is up in Korea stock market context usually, but global UI is green logic. let's stick to text description or global green.
-    // Actually, in dashboard context: Green = Good, Red = Bad usually.
-    // But Korean stock candles: Red = Up, Blue = Down.
-    // Let's use neutral/global logic for text: Green for "Increasing", Red/Orange for "Decreasing".
-    if (profit_trend === "증가") trendColor = "text-green-400";
-    else if (profit_trend === "감소") trendColor = "text-orange-400";
-
     return (
-        <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 mt-6">
-            <h3 className="text-xl font-bold text-white mb-4 flex items-center">
-                📊 FnGuide 기업 분석
-                <span className="ml-2 text-xs text-gray-400 font-normal">Provided by FnGuide</span>
-            </h3>
+        <div className="bg-gray-800 p-6 rounded-lg shadow-lg mt-6">
+            <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-300">📊 기업분석</h3>
+                <div className="flex gap-3">
+                    <a
+                        href={fnguideUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                    >
+                        FnGuide →
+                    </a>
+                    <a
+                        href={dartUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                    >
+                        DART →
+                    </a>
+                </div>
+            </div>
 
-            <div className="space-y-4">
-                <div className="flex items-start">
-                    <div className="bg-gray-700 p-2 rounded-lg mr-3">
-                        💰
-                    </div>
-                    <div>
-                        <p className="text-sm text-gray-400">올해 예상 매출액</p>
-                        <p className="text-lg font-semibold text-white">
-                            {revenue_estimate !== "N/A" ? `${revenue_estimate} 억원` : "추정치 없음"}
-                        </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Revenue */}
+                <div className="bg-gray-700 p-4 rounded-lg">
+                    <div className="text-sm text-gray-400 mb-1">올해 예상 매출액</div>
+                    <div className="text-2xl font-bold text-blue-400">
+                        {data.revenue_estimate !== "N/A" ? `${data.revenue_estimate} 억원` : "추정치 없음"}
                     </div>
                 </div>
 
-                <div className="flex items-start">
-                    <div className="bg-gray-700 p-2 rounded-lg mr-3">
-                        📈
-                    </div>
-                    <div>
-                        <p className="text-sm text-gray-400">영업이익 추이 (최근 3년)</p>
-                        <p className={`text-lg font-medium ${trendColor}`}>
-                            {analysis}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">
-                            수익성이 <span className={profit_trend === "증가" ? "text-green-400" : "text-orange-400"}>
-                                {profit_trend === "증가" ? "개선" : profit_trend === "감소" ? "악화" : "유지"}
-                            </span>되고 있습니다.
-                        </p>
+                {/* Operating Profit Trend */}
+                <div className="bg-gray-700 p-4 rounded-lg">
+                    <div className="text-sm text-gray-400 mb-1">최근 3년 영업이익</div>
+                    <div className="text-lg font-semibold text-gray-200 mb-2">{data.analysis}</div>
+                    <div className={`text-sm flex items-center gap-1 ${data.profit_trend === '증가' ? 'text-green-400' :
+                            data.profit_trend === '감소' ? 'text-red-400' :
+                                'text-gray-400'
+                        }`}>
+                        {data.profit_trend === '증가' && '📈'}
+                        {data.profit_trend === '감소' && '📉'}
+                        {data.profit_trend === '보합' && '➡️'}
+                        <span>
+                            {data.profit_trend === '증가' ? '개선' :
+                                data.profit_trend === '감소' ? '악화' : '유지'}
+                        </span>
                     </div>
                 </div>
             </div>

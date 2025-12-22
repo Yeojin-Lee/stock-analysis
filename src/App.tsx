@@ -4,7 +4,6 @@ import SearchBar from './components/SearchBar';
 import StockChart from './components/StockChart';
 import NewsWidget from './components/NewsWidget';
 import RecommendationWidget from './components/RecommendationWidget';
-import YouTubeWidget from './components/YouTubeWidget';
 import { fetchStockData, type StockDataPoint } from './api/stockService';
 import FinancialSummary from './components/FinancialSummary';
 import { fetchFinancialData, type FinancialData } from './api/financialService';
@@ -88,7 +87,7 @@ function App() {
                 {getTickerDisplayName(ticker)}
               </h2>
               <StockChart data={stockData} ticker={ticker} loading={loading} source={dataSrc} />
-              <FinancialSummary data={financialData} isLoading={financialLoading} />
+              <FinancialSummary data={financialData} isLoading={financialLoading} ticker={ticker} />
             </section>
 
             {/* Placeholder for additional analysis widgets */}
@@ -102,11 +101,6 @@ function App() {
                 <NewsWidget ticker={ticker} />
               </div>
 
-            </section>
-
-            {/* YouTube Videos Section */}
-            <section className="mt-6">
-              <YouTubeWidget ticker={ticker} />
             </section>
           </div>
         </div>
