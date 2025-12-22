@@ -49,28 +49,40 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
                 </div>
             </div>
 
-        </div>
-                </div >
-
-    {/* Operating Profit Trend */ }
-    < div className = "bg-gray-700 p-4 rounded-lg" >
-                    <div className="text-sm text-gray-400 mb-1">최근 3년 영업이익</div>
-                    <div className="text-lg font-semibold text-gray-200 mb-2">{data.analysis}</div>
-                    <div className={`text-sm flex items-center gap-1 ${data.profit_trend === '증가' ? 'text-green-400' :
-                        data.profit_trend === '감소' ? 'text-red-400' :
-                            'text-gray-400'
-                        }`}>
-                        {data.profit_trend === '증가' && '📈'}
-                        {data.profit_trend === '감소' && '📉'}
-                        {data.profit_trend === '보합' && '➡️'}
-                        <span>
-                            {data.profit_trend === '증가' ? '개선' :
-                                data.profit_trend === '감소' ? '악화' : '유지'}
-                        </span>
+            {isLoading ? (
+                <div className="text-gray-500">데이터를 불러오는 중...</div>
+            ) : !data || data.error ? (
+                <div className="text-gray-500">재무 데이터를 불러올 수 없습니다.</div>
+            ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Revenue */}
+                    <div className="bg-gray-700 p-4 rounded-lg">
+                        <div className="text-sm text-gray-400 mb-1">올해 예상 매출액</div>
+                        <div className="text-2xl font-bold text-blue-400">
+                            {data.revenue_estimate !== "N/A" ? `${data.revenue_estimate} 억원` : "추정치 없음"}
+                        </div>
                     </div>
-                </div >
-            </div >
-        </div >
+
+                    {/* Operating Profit Trend */}
+                    <div className="bg-gray-700 p-4 rounded-lg">
+                        <div className="text-sm text-gray-400 mb-1">최근 3년 영업이익</div>
+                        <div className="text-lg font-semibold text-gray-200 mb-2">{data.analysis}</div>
+                        <div className={`text-sm flex items-center gap-1 ${data.profit_trend === '증가' ? 'text-green-400' :
+                                data.profit_trend === '감소' ? 'text-red-400' :
+                                    'text-gray-400'
+                            }`}>
+                            {data.profit_trend === '증가' && '📈'}
+                            {data.profit_trend === '감소' && '📉'}
+                            {data.profit_trend === '보합' && '➡️'}
+                            <span>
+                                {data.profit_trend === '증가' ? '개선' :
+                                    data.profit_trend === '감소' ? '악화' : '유지'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
     );
 };
 
