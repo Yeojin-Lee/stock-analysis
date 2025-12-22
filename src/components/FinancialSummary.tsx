@@ -24,28 +24,7 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
     console.log('[FinancialSummary] Stock code:', stockCode);
     console.log('[FinancialSummary] FnGuide URL:', fnguideUrl);
 
-    if (isLoading) {
-        console.log('[FinancialSummary] Showing loading state');
-        return (
-            <div className="bg-gray-800 p-6 rounded-lg shadow-lg mt-6">
-                <h3 className="text-lg font-semibold mb-4 text-gray-300">기업분석</h3>
-                <div className="text-gray-500">데이터를 불러오는 중...</div>
-            </div>
-        );
-    }
-
-    if (!data) {
-        console.log('[FinancialSummary] No data, returning null');
-        return null;
-    }
-
-    if (data.error) {
-        console.log('[FinancialSummary] Data has error:', data.error);
-        return null;
-    }
-
-    console.log('[FinancialSummary] Rendering financial data successfully');
-
+    // Always show the section with links for Korean stocks
     return (
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg mt-6">
             <div className="flex items-center justify-between mb-4">
@@ -70,17 +49,11 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Revenue */}
-                <div className="bg-gray-700 p-4 rounded-lg">
-                    <div className="text-sm text-gray-400 mb-1">올해 예상 매출액</div>
-                    <div className="text-2xl font-bold text-blue-400">
-                        {data.revenue_estimate !== "N/A" ? `${data.revenue_estimate} 억원` : "추정치 없음"}
-                    </div>
-                </div>
+        </div>
+                </div >
 
-                {/* Operating Profit Trend */}
-                <div className="bg-gray-700 p-4 rounded-lg">
+    {/* Operating Profit Trend */ }
+    < div className = "bg-gray-700 p-4 rounded-lg" >
                     <div className="text-sm text-gray-400 mb-1">최근 3년 영업이익</div>
                     <div className="text-lg font-semibold text-gray-200 mb-2">{data.analysis}</div>
                     <div className={`text-sm flex items-center gap-1 ${data.profit_trend === '증가' ? 'text-green-400' :
@@ -95,9 +68,9 @@ const FinancialSummary: React.FC<FinancialSummaryProps> = ({ data, isLoading, ti
                                 data.profit_trend === '감소' ? '악화' : '유지'}
                         </span>
                     </div>
-                </div>
-            </div>
-        </div>
+                </div >
+            </div >
+        </div >
     );
 };
 
