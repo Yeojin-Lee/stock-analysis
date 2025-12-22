@@ -81,35 +81,44 @@ export const fetchStockNews = async (ticker: string): Promise<NewsItem[]> => {
         // Detect if this is a Korean stock
         const isKoreanStock = ticker.endsWith('.KS') || ticker.endsWith('.KQ');
 
-        // Get Korean name for better search results
+        // ALWAYS use Korean name from tickers.ts for Korean stocks
         const stockName = isKoreanStock ? getTickerDisplayName(ticker) : ticker;
 
         console.log('=== NEWS FETCH DEBUG ===');
         console.log(`Ticker: ${ticker}`);
-        console.log(`Is Korean: ${isKoreanStock}`);
-        console.log(`Stock Name: ${stockName}`);
+        console.log(`Is Korean Stock: ${isKoreanStock}`);
+        console.log(`Stock Name (from tickers.ts): ${stockName}`);
+        console.log(`Searching news for: "${stockName}"`);
+        console.log(`Encoded query: "${encodeURIComponent(stockName)}"`);
 
         const response = await axios.get('/api/news-proxy', {
             params: {
-                symbol: stockName,
+                symbol: stockName, // Korean name for Korean stocks, ticker for others
                 isKorean: isKoreanStock ? 'true' : 'false',
                 originalTicker: ticker
             }
         });
 
         console.log(`Response status: ${response.status}`);
+        console.log(`Response data keys:`, Object.keys(response.data || {}));
 
         if (response.data && response.data.news && response.data.news.length > 0) {
             const news = response.data.news;
             console.log(`✅ SUCCESS: Received ${news.length} real news items`);
+            console.log(`First article title: ${news[0].title}`);
             return news;
         }
 
-        console.warn('⚠️ No news found in API response');
+        console.warn(`⚠️ No news found for "${stockName}"`);
+        console.warn('Response data:', JSON.stringify(response.data).substring(0, 200));
         return [];
 
     } catch (error) {
         console.error("❌ Failed to fetch news:", error);
+        if (axios.isAxiosError(error)) {
+            console.error('Error details:', error.message);
+            console.error('Error response:', error.response?.data);
+        }
         return [];
     }
 };
